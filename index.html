@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIRAI Inc. | AIã¨ã¼ã¸ã§ã³ãå°å¥ãµã¼ãã¹</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #06060a;
+            color: #e8e8e8;
+            font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Noto Sans JP', 'DM Sans', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        p {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .accent {
+            color: #c8a882;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(6, 6, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(200, 168, 130, 0.1);
+            z-index: 1000;
+            padding: 1.2rem 2rem;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: #fff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: #b8b8b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #c8a882;
+        }
+
+        .nav-cta {
+            background: #c8a882;
+            color: #06060a;
+            padding: 0.6rem 1.5rem;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: #d4b89a;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        section.hero {
+            padding: 180px 0 120px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #a8a8a8;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #c8a882;
+            color: #06060a;
+            padding: 1.2rem 3rem;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #c8a882;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: #06060a;
+            color: #c8a882;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(200, 168, 130, 0.15);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 120px 0;
+            border-top: 1px solid rgba(200, 168, 130, 0.1);
+        }
+
+        section h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            background: rgba(200, 168, 130, 0.05);
+            border: 1px solid rgba(200, 168, 130, 0.15);
+            padding: 3rem;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            border-color: #c8a882;
+            background: rgba(200, 168, 130, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            color: #c8a882;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .service-features {
+            flex-grow: 1;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            list-style: none;
+            padding: 0.8rem 0;
+            color: #b8b8b8;
+            border-bottom: 1px solid rgba(200, 168, 130, 0.1);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+
+        .service-features li:before {
+            content: 'â';
+            position: absolute;
+            left: 0;
+            color: #c8a882;
+        }
+
+        /* Results Section */
+        .results-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .results-text h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .results-text p {
+            color: #a8a8a8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            background: rgba(200, 168, 130, 0.05);
+            border: 1px solid rgba(200, 168, 130, 0.15);
+            padding: 2rem;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: #c8a882;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* Process Section */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2.5rem 2rem;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #c8a882;
+            color: #06060a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* Case Studies Section */
+        .case-studies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .case-study {
+            background: rgba(200, 168, 130, 0.05);
+            border: 1px solid rgba(200, 168, 130, 0.15);
+            padding: 2.5rem;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+        }
+
+        .case-study:hover {
+            border-color: #c8a882;
+            background: rgba(200, 168, 130, 0.1);
+        }
+
+        .company-name {
+            font-size: 1.1rem;
+            color: #c8a882;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .case-study h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .case-study p {
+            color: #a8a8a8;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-result {
+            background: rgba(200, 168, 130, 0.1);
+            padding: 1.5rem;
+            border-left: 3px solid #c8a882;
+            font-weight: 600;
+            color: #c8a882;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: #e8e8e8;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(200, 168, 130, 0.05);
+            border: 1px solid rgba(200, 168, 130, 0.2);
+            color: #e8e8e8;
+            border-radius: 3px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #c8a882;
+            background: rgba(200, 168, 130, 0.08);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: #c8a882;
+            color: #06060a;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            background: #d4b89a;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(200, 168, 130, 0.1);
+            padding: 3rem 0;
+            margin-top: 120px;
+        }
+
+        footer .container {
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #888;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #c8a882;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(200, 168, 130, 0.1);
+            padding-top: 2rem;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .results-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">MIRAI</div>
+            <ul>
+                <li><a href="#services">ãµã¼ãã¹</a></li>
+                <li><a href="#results">å®ç¸¾</a></li>
+                <li><a href="#process">ãã­ã»ã¹</a></li>
+                <li><a href="#cases">äºä¾</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">ãå¡ãåãã</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>AIã¨ã¼ã¸ã§ã³ãå°å¥ã§ã<br>ããªãã®ä¼ç¤¾ã<span class="accent">ç¡äººéå¶ã¸</span></h1>
+            <p>200ä½ä»¥ä¸ã®AIã¨ã¼ã¸ã§ã³ããèªç¤¾éç¨ããä¼æ¥­ãããã®ãã¦ãã¦ãæä¾ãæ¥­åèªååãéããçç§æ§é©å½ãå®ç¾ãã¾ãã</p>
+            <a href="#contact" class="cta-button">ä»ããç¸è«ãã</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2>ãµã¼ãã¹ãã©ã³</h2>
+            <p class="section-subtitle">å¾¡ç¤¾ã®æé·æ®µéã«åãããã3ã¤ã®ãã©ã³ããç¨æãã¦ãã¾ã</p>
+
+            <div class="services-grid">
+                <!-- Starter Plan -->
+                <div class="service-card">
+                    <h3>Starter</h3>
+                    <div class="service-price">æé¡ Â¥98,000</div>
+                    <ul class="service-features">
+                        <li>AIã¨ã¼ã¸ã§ã³ã 3ä½æ§ç¯</li>
+                        <li>åºæ¬ç£è¦ã»ãã«ã¹ãã§ãã¯</li>
+                        <li>ææ¬¡ã¬ãã¼ãæä¾</li>
+                        <li>ã¡ã¼ã«ãµãã¼ã</li>
+                        <li>åææ§ç¯ãµãã¼ã</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">ãã©ã³ãé¸æ</a>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="service-card" style="border-color: #c8a882; background: rgba(200, 168, 130, 0.15);">
+                    <h3>Business</h3>
+                    <div class="service-price">æé¡ Â¥298,000</div>
+                    <ul class="service-features">
+                        <li>AIã¨ã¼ã¸ã§ã³ã 10ä½æ§ç¯</li>
+                        <li>24æéç£è¦ã»ã¢ã©ã¼ã</li>
+                        <li>Slacké£æº</li>
+                        <li>é±æ¬¡æé©åææ¡</li>
+                        <li>åªåãµãã¼ã</li>
+                        <li>ããã©ã¼ãã³ã¹åæ</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">ãã©ã³ãé¸æ</a>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="service-card">
+                    <h3>Enterprise</h3>
+                    <div class="service-price">æé¡ Â¥980,000</div>
+                    <ul class="service-features">
+                        <li>AIã¨ã¼ã¸ã§ã³ã 50ä½ä»¥ä¸</li>
+                        <li>å®å¨ã«ã¹ã¿ã æ§ç¯</li>
+                        <li>å°ä»»ãµãã¼ããã¼ã </li>
+                        <li>SLA 99.9%ä¿è¨¼</li>
+                        <li>æ¥æ¬¡æé©å</li>
+                        <li>APIé£æºã»ã«ã¹ã¿ã æ©è½</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">ãã©ã³ãé¸æ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results">
+        <div class="container">
+            <h2>å®ç¸¾</h2>
+            <p class="section-subtitle">200ä½ã®AIã¨ã¼ã¸ã§ã³ãéç¨ã§å®è¨¼ãããææ</p>
+
+            <div class="results-content">
+                <div class="results-text">
+                    <h3>èªç¤¾éç¨ã§ç¢ºç«ãã<br>å®è¡å¯è½ãªã·ã¹ãã </h3>
+                    <p>MIRAI Inc.ã§ã¯ç¬èªã«200ä½ä»¥ä¸ã®AIã¨ã¼ã¸ã§ã³ããæ§ç¯ã»éç¨ãã¦ãã¾ããããã®éç¨ã§æé©ãªãã­ã»ã¹ãéç¨æ¹æ³ããã¬ã³ãè¿½å¾ã¢ã«ã´ãªãºã ãç¢ºç«ãã¾ããã</p>
+                    <p>å½ç¤¾ã®ãµã¼ãã¹ã¯ãå®è¨¼æ¸ã¿ã®çµé¨ã¨ãã¦ãã¦ããã¼ã¹ã«ãã¦ãããããå°å¥ä¼æ¥­ã¯å³åº§ã«å¹æãå®æã§ãã¾ãã</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">AIã¨ã¼ã¸ã§ã³ãèªç¤¾éç¨</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">99.7%</div>
+                        <div class="stat-label">ç¨¼åç</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">54x</div>
+                        <div class="stat-label">ãããã»ããã çç§æ§å·®</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">150%</div>
+                        <div class="stat-label">å¹³åROI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process">
+        <div class="container">
+            <h2>å°å¥ãã­ã»ã¹</h2>
+            <p class="section-subtitle">ã·ã³ãã«ä¸ã¤å®è¡éè¦ã®4æ®µéãã­ã»ã¹</p>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>ãã¢ãªã³ã°</h3>
+                    <p>å¾¡ç¤¾ã®æ¥­ååå®¹ãèª²é¡ãç®æ¨ããã¢ãªã³ã°ããAIã¨ã¼ã¸ã§ã³ãå°å¥ã§ã®æé©ãªã¢ãã­ã¼ããæ¤è¨ãã¾ãã</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>è¨­è¨</h3>
+                    <p>å°å¥ããã¨ã¼ã¸ã§ã³ãã®æ°ãå½¹å²ãé£æºæ¹æ³ãè¨­è¨ãå®è£ã­ã¼ãããããæç¤ºãã¾ãã</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>æ§ç¯</h3>
+                    <p>AIã¨ã¼ã¸ã§ã³ãã®æ§ç¯ã¨è²´ç¤¾ã·ã¹ãã ã¸ã®çµ±åããã¹ããå®æ½ããæ¬çªç°å¢ã¸ã®ããã­ã¤ãè¡ãã¾ãã</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>éç¨ã»æé©å</h3>
+                    <p>ç¶ç¶çãªç£è¦ã¨ããã©ã¼ãã³ã¹æé©åãæ¯æ¥ã¢ãããã¼ãããå¸¸ã«ææ°ç¶æãä¿ã¡ã¾ãã</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="cases">
+        <div class="container">
+            <h2>å°å¥äºä¾</h2>
+            <p class="section-subtitle">æ§ããªæ¥­çã§ã®æåäºä¾ããç´¹ä»</p>
+
+            <div class="case-studies">
+                <!-- Case Study 1 -->
+                <div class="case-study">
+                    <div class="company-name">éèã»æ±ºæ¸ä¼æ¥­ Aç¤¾</div>
+                    <h3>æé200ä¸ä»¶ã®åå¼ç£è¦ãèªåå</h3>
+                    <p>ä¸æ­£åå¼æ¤ç¥ã¨ç°å¸¸å¤å®ã8ä½ã®AIã¨ã¼ã¸ã§ã³ãã§èªååãäººçãã¹ã98%åæ¸ããå¯¾å¿æéã60%ç­ç¸®ãã¾ããã</p>
+                    <div class="case-result">æ¥­åå¹çã5ååä¸</div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="case-study">
+                    <div class="company-name">ECã»ç©æµä¼æ¥­ Bç¤¾</div>
+                    <h3>å¨åº«ç®¡çã¨ééæé©åãAIå</h3>
+                    <p>15ä½ã®ã¨ã¼ã¸ã§ã³ãã§å¨åº«äºæ¸¬ãééã«ã¼ãæé©åãé¡§å®¢åãåããå¯¾å¿ãä¸ååãééã³ã¹ãã35%åæ¸ãã¾ããã</p>
+                    <div class="case-result">å¹´é1.2ååã®ã³ã¹ãåæ¸</div>
+                </div>
+
+                <!-- Case Study 3 -->
+                <div class="case-study">
+                    <div class="company-name">ã«ã¹ã¿ãã¼ãµã¼ãã¹ã§ã³ã¦ã¹ããªãã©ã³ãä¼æ¥­ Cç¤¾</div>
+                    <h3>24æéã«ã¹ã¿ãã¼ãµãã¼ãã®å®å¨èªåå</h3>
+                    <p>12ä½ã®ãã«ãã©ã³ã²ã¼ã¸ã¨ã¼ã¸ã§ã³ãã§æ¥ä¸­å¤éãåããå¯¾å¿ãåæåãåããè§£æ±ºçã¯91%ã«éãã¾ããã</p>
+                    <div class="case-result">é¡§å®¢æºè¶³åº¦ã87%ãã94%ã¸åä¸</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>ãå¡ãåãã</h2>
+            <p class="section-subtitle">AIã¨ã¼ã¸ã§ã³ãå°å¥ã«ã¤ãã¦ãç¸è«ãã ãã</p>
+
+            <div class="contact-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">ãåå</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">ã¡ã¼ã«ã¢ãã¬ã¹</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">ä¼æ¥­å</label>
+                        <input type="text" id="company" name="company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">ãåãåããåå®¹</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">éä¿¡ãã</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>MIRAI Inc.</h4>
+                    <p>AIã¨ã¼ã¸ã§ã³ãå°å¥ãµã¼ãã¹<br>æ¬¡ä¸ä»£ã®èªååãå®ç¾</p>
+                </div>
+                <div class="footer-section">
+                    <h4>ãµã¼ãã¹</h4>
+                    <p><a href="#services">Starter</a></p>
+                    <p><a href="#services">Business</a></p>
+                    <p><a href="#services">Enterprise</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>ä¼ç¤¾æå ±</h4>
+                    <p><a href="#process">å°å¥ãã­ã»ã¹</a></p>
+                    <p><a href="#cases">å°å¥äºä¾</a></p>
+                    <p><a href="#contact">ãåãåãã</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MIRAI Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll handling for hash links (already handled by html scroll-behavior)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .case-study, .stat, .step').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission with Formspree
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+
+            fetch('https://formspree.io/f/xyzpqkxy', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('ãåãåãããããã¨ããããã¾ããç¢ºèªã¡ã¼ã«ããéããã¾ããã');
+                    document.getElementById('contactForm').reset();
+                } else {
+                    alert('éä¿¡ã«å¤±æãã¾ãããããä¸åº¦è©¦ãã¦ãã ããã');
+                }
+            })
+            .catch(error => {
+                alert('ã¨ã©ã¼ãçºçãã¾ããã');
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html>
