@@ -3,6 +3,826 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIRAI Inc. | AIエージェント導入サービス</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #06060a;
+            color: #e8e8e8;
+            font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Noto Sans JP', 'DM Sans', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        p {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .accent {
+            color: #c8a882;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(6, 6, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(200, 168, 130, 0.1);
+            z-index: 1000;
+            padding: 1.2rem 2rem;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: #fff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: #b8b8b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #c8a882;
+        }
+
+        .nav-cta {
+            background: #c8a882;
+            color: #06060a;
+            padding: 0.6rem 1.5rem;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: #d4b89a;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        section.hero {
+            padding: 180px 0 120px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #a8a8a8;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #c8a882;
+            color: #06060a;
+            padding: 1.2rem 3rem;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #c8a882;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: #06060a;
+            color: #c8a882;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(200, 168, 130, 0.15);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 120px 0;
+            border-top: 1px solid rgba(200, 168, 130, 0.1);
+        }
+
+        section h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            background: rgba(200, 168, 130, 0.05);
+            border: 1px solid rgba(200, 168, 130, 0.15);
+            padding: 3rem;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            border-color: #c8a882;
+            background: rgba(200, 168, 130, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            color: #c8a882;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .service-features {
+            flex-grow: 1;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            list-style: none;
+            padding: 0.8rem 0;
+            color: #b8b8b8;
+            border-bottom: 1px solid rgba(200, 168, 130, 0.1);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+
+        .service-features li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #c8a882;
+        }
+
+        /* Results Section */
+        .results-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .results-text h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .results-text p {
+            color: #a8a8a8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            background: rgba(200, 168, 130, 0.05);
+            border: 1px solid rgba(200, 168, 130, 0.15);
+            padding: 2rem;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: #c8a882;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* Process Section */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2.5rem 2rem;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #c8a882;
+            color: #06060a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* Case Studies Section */
+        .case-studies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .case-study {
+            background: rgba(200, 168, 130, 0.05);
+            border: 1px solid rgba(200, 168, 130, 0.15);
+            padding: 2.5rem;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+        }
+
+        .case-study:hover {
+            border-color: #c8a882;
+            background: rgba(200, 168, 130, 0.1);
+        }
+
+        .company-name {
+            font-size: 1.1rem;
+            color: #c8a882;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .case-study h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .case-study p {
+            color: #a8a8a8;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-result {
+            background: rgba(200, 168, 130, 0.1);
+            padding: 1.5rem;
+            border-left: 3px solid #c8a882;
+            font-weight: 600;
+            color: #c8a882;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: #e8e8e8;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(200, 168, 130, 0.05);
+            border: 1px solid rgba(200, 168, 130, 0.2);
+            color: #e8e8e8;
+            border-radius: 3px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #c8a882;
+            background: rgba(200, 168, 130, 0.08);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: #c8a882;
+            color: #06060a;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            background: #d4b89a;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(200, 168, 130, 0.1);
+            padding: 3rem 0;
+            margin-top: 120px;
+        }
+
+        footer .container {
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #888;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #c8a882;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(200, 168, 130, 0.1);
+            padding-top: 2rem;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .results-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">MIRAI</div>
+            <ul>
+                <li><a href="#services">サービス</a></li>
+                <li><a href="#results">実績</a></li>
+                <li><a href="#process">プロセス</a></li>
+                <li><a href="#cases">事例</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">お問い合わせ</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>AIエージェント導入で、<br>あなたの会社を<span class="accent">無人運営へ</span></h1>
+            <p>200体以上のAIエージェントを自社運用する企業が、そのノウハウを提供。業務自動化を通じた生甧性革命を実現します。</p>
+            <a href="#contact" class="cta-button">今すぐ相談する</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2>サービスプラン</h2>
+            <p class="section-subtitle">御社の成長段階に合わせた、3つのプランをご用意しています</p>
+
+            <div class="services-grid">
+                <!-- Starter Plan -->
+                <div class="service-card">
+                    <h3>Starter</h3>
+                    <div class="service-price">月額 ¥98,000</div>
+                    <ul class="service-features">
+                        <li>AIエージェント 3体構築</li>
+                        <li>基本監視・ヘルスチェック</li>
+                        <li>月次レポート提供</li>
+                        <li>メールサポート</li>
+                        <li>初期構築サポート</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">プランを選択</a>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="service-card" style="border-color: #c8a882; background: rgba(200, 168, 130, 0.15);">
+                    <h3>Business</h3>
+                    <div class="service-price">月額 ¥298,000</div>
+                    <ul class="service-features">
+                        <li>AIエージェント 10体構築</li>
+                        <li>24時間監視・アラート</li>
+                        <li>Slack連携</li>
+                        <li>週次最適化提案</li>
+                        <li>優先サポート</li>
+                        <li>パフォーマンス分析</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">プランを選択</a>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="service-card">
+                    <h3>Enterprise</h3>
+                    <div class="service-price">月額 ¥980,000</div>
+                    <ul class="service-features">
+                        <li>AIエージェント 50体以上</li>
+                        <li>完全カスタム構築</li>
+                        <li>専任サポートチーメ</li>
+                        <li>SLA 99.9%保証</li>
+                        <li>日次最適化</li>
+                        <li>API連携・カスタム機能</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">プランを選択</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results">
+        <div class="container">
+            <h2>実績</h2>
+            <p class="section-subtitle">200体のAIエージェント運用で実証された成果</p>
+
+            <div class="results-content">
+                <div class="results-text">
+                    <h3>自社運用で確立した<br>実行可能なシステム</h3>
+                    <p>MIRAI Inc.では独自に200体以上のAIエージェントを構築・運用してきました。その過程で最適なプロセス、運用方法、トレンド追従アルゴリズムを確立しました。</p>
+                    <p>当社のサービスは、実証済みの経験とノウハウをベースにしているため、導入企業は即座に効果を実感できます。</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">AIエージェント自社運用</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">99.7%</div>
+                        <div class="stat-label">稼働率</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">54x</div>
+                        <div class="stat-label">トップ・ボトム生産性差</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">150%</div>
+                        <div class="stat-label">平均ROI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process">
+        <div class="container">
+            <h2>導入プロセス</h2>
+            <p class="section-subtitle">シンプル且つ実行重視の4段階プロセス</p>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>ヒアリング</h3>
+                    <p>御社の業務内容、課題、目標をヒアリングし、AIエージェント導入での最適なアプローチを検討します。</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>設計</h3>
+                    <p>導入するエージェントの数、役割、連携方法を設計。実装ロードマップを提示します。</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>構築</h3>
+                    <p>AIエージェントの構築と貴社システムへの統合。テストを実施し、本番環境へのデプロイを行います。</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>運用・最適化</h3>
+                    <p>継続的な監視とパフォーマンス最適化。毎日アップデートし、常に最新状態を保ちます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="cases">
+        <div class="container">
+            <h2>導入事例</h2>
+            <p class="section-subtitle">様々な業界での成功事例をご紹介</p>
+
+            <div class="case-studies">
+                <!-- Case Study 1 -->
+                <div class="case-study">
+                    <div class="company-name">金融・決済企業 A社</div>
+                    <h3>月間200万件の取引監視を自動化</h3>
+                    <p>不正取引検知と異常判定を8体のAIエージェントで自動化。人的ミスを98%削減し、対応時間を60%短縮しました。</p>
+                    <div class="case-result">業務効率が5倍向上</div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="case-study">
+                    <div class="company-name">EC・物流企業 B社</div>
+                    <h3>在庫管理と配送最適化をAI化</h3>
+                    <p>15体のエージェントで在庫予測、配送ルート最適化、顧客問い合わせ対応を一元化。配送コストを35%削減しました。</p>
+                    <div class="case-result">年間1.2億円のコスト削減</div>
+                </div>
+
+                <!-- Case Study 3 -->
+                <div class="case-study">
+                    <div class="company-name">カスタマーサービス企業 C社</div>
+                    <h3>24時間カスタマーサポートの完全自動化</h3>
+                    <p>12体のマルチランゲージエージェントで日中夜間を問わず対応。初期問い合わせ解決率は91%に達しました。</p>
+                    <div class="case-result">顧客満足度が87%から94%へ向上</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>お問い合わせ</h2>
+            <p class="section-subtitle">AIエージェント導入についてご相談ください</p>
+
+            <div class="contact-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">お名前</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">メールアドレス</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">企業名</label>
+                        <input type="text" id="company" name="company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">お問い合わせ内容</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">送信する</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>MIRAI Inc.</h4>
+                    <p>AIエージェント導入サービス<br>次世代の自動化を実現</p>
+                </div>
+                <div class="footer-section">
+                    <h4>サービス</h4>
+                    <p><a href="#services">Starter</a></p>
+                    <p><a href="#services">Business</a></p>
+                    <p><a href="#services">Enterprise</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>会社情報</h4>
+                    <p><a href="#process">導入プロセス</a></p>
+                    <p><a href="#cases">導入事例</a></p>
+                    <p><a href="#contact">お問い合わせ</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MIRAI Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll handling for hash links (already handled by html scroll-behavior)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .case-study, .stat, .step').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission with Formspree
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+
+            fetch('https://formspree.io/f/xyzpqkxy', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('お問い合わせありがとうございます。確認メールをお送りしました。');
+                    document.getElementById('contactForm').reset();
+                } else {
+                    alert('送信に失敗しました。もう一度試してください。');
+                }
+            })
+            .catch(error => {
+                alert('エラーが発生しました。');
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MIRAI Inc. | AIã¨ã¼ã¸ã§ã³ãå°å¥ãµã¼ãã¹</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
