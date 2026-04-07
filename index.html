@@ -1,744 +1,106 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MIRAI Inc. | AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆå°å…¥ã‚µãƒ¼ãƒ“ã‚¹</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: #06060a;
-            color: #e8e8e8;
-            font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Typography */
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Noto Sans JP', 'DM Sans', sans-serif;
-            font-weight: 600;
-            line-height: 1.3;
-        }
-
-        p {
-            font-family: 'DM Sans', sans-serif;
-        }
-
-        .accent {
-            color: #c8a882;
-        }
-
-        /* Layout */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(6, 6, 10, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(200, 168, 130, 0.1);
-            z-index: 1000;
-            padding: 1.2rem 2rem;
-        }
-
-        nav .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.3rem;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            color: #fff;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 3rem;
-        }
-
-        nav a {
-            color: #b8b8b8;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: #c8a882;
-        }
-
-        .nav-cta {
-            background: #c8a882;
-            color: #06060a;
-            padding: 0.6rem 1.5rem;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-
-        .nav-cta:hover {
-            background: #d4b89a;
-            transform: translateY(-2px);
-        }
-
-        /* Hero Section */
-        section.hero {
-            padding: 180px 0 120px 0;
-            margin-top: 60px;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 2rem;
-            line-height: 1.2;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-            font-weight: 700;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: #a8a8a8;
-            margin-bottom: 3rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: #c8a882;
-            color: #06060a;
-            padding: 1.2rem 3rem;
-            border-radius: 3px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            border: 2px solid #c8a882;
-            cursor: pointer;
-        }
-
-        .cta-button:hover {
-            background: #06060a;
-            color: #c8a882;
-            transform: translateY(-3px);
-            box-shadow: 0 20px 40px rgba(200, 168, 130, 0.15);
-        }
-
-        /* Section Styling */
-        section {
-            padding: 120px 0;
-            border-top: 1px solid rgba(200, 168, 130, 0.1);
-        }
-
-        section h2 {
-            font-size: 2.8rem;
-            text-align: center;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: #888;
-            font-size: 1.1rem;
-            margin-bottom: 4rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Services Section */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 4rem;
-        }
-
-        .service-card {
-            background: rgba(200, 168, 130, 0.05);
-            border: 1px solid rgba(200, 168, 130, 0.15);
-            padding: 3rem;
-            border-radius: 4px;
-            transition: all 0.4s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .service-card:hover {
-            border-color: #c8a882;
-            background: rgba(200, 168, 130, 0.1);
-            transform: translateY(-5px);
-        }
-
-        .service-card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 0.5rem;
-            color: #fff;
-        }
-
-        .service-price {
-            font-size: 1.3rem;
-            color: #c8a882;
-            margin-bottom: 2rem;
-            font-weight: 600;
-        }
-
-        .service-features {
-            flex-grow: 1;
-            margin-bottom: 2rem;
-        }
-
-        .service-features li {
-            list-style: none;
-            padding: 0.8rem 0;
-            color: #b8b8b8;
-            border-bottom: 1px solid rgba(200, 168, 130, 0.1);
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        .service-features li:last-child {
-            border-bottom: none;
-        }
-
-        .service-features li:before {
-            content: 'â†’';
-            position: absolute;
-            left: 0;
-            color: #c8a882;
-        }
-
-        /* Results Section */
-        .results-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            margin-top: 4rem;
-        }
-
-        .results-text h3 {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            line-height: 1.4;
-        }
-
-        .results-text p {
-            color: #a8a8a8;
-            margin-bottom: 1.5rem;
-            font-size: 1.05rem;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .stat {
-            background: rgba(200, 168, 130, 0.05);
-            border: 1px solid rgba(200, 168, 130, 0.15);
-            padding: 2rem;
-            border-radius: 4px;
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            color: #c8a882;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: #888;
-            font-size: 0.95rem;
-        }
-
-        /* Process Section */
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 2rem;
-            margin-top: 4rem;
-        }
-
-        .step {
-            text-align: center;
-            padding: 2.5rem 2rem;
-        }
-
-        .step-number {
-            width: 60px;
-            height: 60px;
-            background: #c8a882;
-            color: #06060a;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin: 0 auto 1.5rem;
-        }
-
-        .step h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-        }
-
-        .step p {
-            color: #888;
-            font-size: 0.95rem;
-        }
-
-        /* Case Studies Section */
-        .case-studies {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2.5rem;
-            margin-top: 4rem;
-        }
-
-        .case-study {
-            background: rgba(200, 168, 130, 0.05);
-            border: 1px solid rgba(200, 168, 130, 0.15);
-            padding: 2.5rem;
-            border-radius: 4px;
-            transition: all 0.4s ease;
-        }
-
-        .case-study:hover {
-            border-color: #c8a882;
-            background: rgba(200, 168, 130, 0.1);
-        }
-
-        .company-name {
-            font-size: 1.1rem;
-            color: #c8a882;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .case-study h3 {
-            font-size: 1.4rem;
-            margin-bottom: 1.5rem;
-            color: #fff;
-        }
-
-        .case-study p {
-            color: #a8a8a8;
-            margin-bottom: 1.5rem;
-        }
-
-        .case-result {
-            background: rgba(200, 168, 130, 0.1);
-            padding: 1.5rem;
-            border-left: 3px solid #c8a882;
-            font-weight: 600;
-            color: #c8a882;
-        }
-
-        /* Contact Section */
-        .contact-container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 2rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.8rem;
-            font-weight: 500;
-            color: #e8e8e8;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 1rem;
-            background: rgba(200, 168, 130, 0.05);
-            border: 1px solid rgba(200, 168, 130, 0.2);
-            color: #e8e8e8;
-            border-radius: 3px;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #c8a882;
-            background: rgba(200, 168, 130, 0.08);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        .form-submit {
-            width: 100%;
-            background: #c8a882;
-            color: #06060a;
-            padding: 1.2rem;
-            border: none;
-            border-radius: 3px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .form-submit:hover {
-            background: #d4b89a;
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        footer {
-            background: rgba(0, 0, 0, 0.5);
-            border-top: 1px solid rgba(200, 168, 130, 0.1);
-            padding: 3rem 0;
-            margin-top: 120px;
-        }
-
-        footer .container {
-            text-align: center;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h4 {
-            color: #fff;
-            margin-bottom: 1rem;
-            font-size: 1rem;
-        }
-
-        .footer-section p, .footer-section a {
-            color: #888;
-            font-size: 0.9rem;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section a:hover {
-            color: #c8a882;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(200, 168, 130, 0.1);
-            padding-top: 2rem;
-            color: #666;
-            font-size: 0.85rem;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in {
-            animation: fadeInUp 0.8s ease forwards;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            nav ul {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            section h2 {
-                font-size: 1.8rem;
-            }
-
-            .results-content {
-                grid-template-columns: 1fr;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-cta {
-                display: none;
-            }
-
-            .process-steps {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIRAI AI Agency | AIè‡ªå‹•åŒ–ã§ã‚ãªãŸã®ãƒ“ã‚¸ãƒã‚¹ã‚’é©æ–°</title>
+<meta name="description" content="AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆã«ã‚ˆã‚‹æ¥­å‹™è‡ªå‹•åŒ–ã§æœˆ100æ™‚é–“ã‚’å‰Šæ¸›ã€‚SNSé‹ç”¨ã€ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ç”Ÿæˆã€ãƒ‡ãƒ¼ã‚¿åˆ†æã‚’å®Œå…¨è‡ªå‹•åŒ–ã€‚æœˆé¡5ä¸‡å††ã€œ">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--surface:#111;--border:#1a1a1a;--text:#e8e8e8;--muted:#888;--accent:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.container{max-width:960px;margin:0 auto;padding:0 24px}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:300;letter-spacing:-.02em;line-height:1.2;margin-bottom:24px}
+.hero h1 strong{font-weight:700}
+.hero p{font-size:1.1rem;color:var(--muted);max-width:560px;margin:0 auto 48px}
+.cta-btn{display:inline-block;padding:16px 48px;background:#fff;color:#000;font-size:1rem;font-weight:600;border-radius:2px;transition:all .2s}
+.cta-btn:hover{background:#e0e0e0;transform:translateY(-1px)}
+.cta-sub{display:block;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin:0 auto 120px}
+.stat{background:var(--bg);padding:48px 24px;text-align:center}
+.stat-num{font-size:2.5rem;font-weight:200;letter-spacing:-.03em}
+.stat-label{font-size:.8rem;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.1em}
+section{padding:100px 0}
+.section-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:16px}
+.section-title{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:300;margin-bottom:48px;letter-spacing:-.01em}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--border)}
+.service{background:var(--bg);padding:48px 32px}
+.service-num{font-size:.75rem;color:var(--muted);margin-bottom:16px;font-family:monospace}
+.service h3{font-size:1.1rem;font-weight:500;margin-bottom:12px}
+.service p{font-size:.9rem;color:var(--muted);line-height:1.8}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.price-card{background:var(--bg);padding:48px 32px}
+.price-card.featured{background:var(--surface)}
+.price-name{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.price-amount{font-size:2rem;font-weight:200;margin-bottom:8px}
+.price-amount span{font-size:.9rem;color:var(--muted)}
+.price-desc{font-size:.85rem;color:var(--muted);margin-bottom:32px;line-height:1.8}
+.price-features{list-style:none;margin-bottom:32px}
+.price-features li{padding:8px 0;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--border)}
+.price-features li::before{content:'â€”';margin-right:12px;color:#444}
+.price-btn{display:block;text-align:center;padding:14px;border:1px solid var(--border);font-size:.85rem;color:var(--text);transition:all .2s}
+.price-btn:hover{background:var(--surface);border-color:#333}
+.price-btn.primary{background:#fff;color:#000;border-color:#fff}
+.price-btn.primary:hover{background:#e0e0e0}
+.process-list{counter-reset:step}
+.process-item{display:grid;grid-template-columns:80px 1fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--border)}
+.process-item::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-size:2rem;font-weight:200;color:var(--muted)}
+.process-item h3{font-size:1rem;font-weight:500;margin-bottom:8px}
+.process-item p{font-size:.85rem;color:var(--muted)}
+.cta-section{text-align:center;padding:120px 24px;border-top:1px solid var(--border)}
+.cta-section h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:300;margin-bottom:16px}
+.cta-section p{color:var(--muted);margin-bottom:48px}
+footer{padding:48px 24px;border-top:1px solid var(--border);text-align:center}
+footer p{font-size:.8rem;color:var(--muted)}
+@media(max-width:640px){.stats{grid-template-columns:1fr}.process-item{grid-template-columns:48px 1fr;gap:16px}}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <div class="logo">MIRAI</div>
-            <ul>
-                <li><a href="#services">ã‚µãƒ¼ãƒ“ã‚¹</a></li>
-                <li><a href="#results">å®Ÿç¸¾</a></li>
-                <li><a href="#process">ãƒ—ãƒ­ã‚»ã‚¹</a></li>
-                <li><a href="#cases">äº‹ä¾‹</a></li>
-            </ul>
-            <a href="#contact" class="nav-cta">ãŠå–Uã„åˆã‚ã›</a>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h1>AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆå°å…¥ã§ã€<br>ã‚ãªãŸã®ä¼šç¤¾ã‚’<span class="accent">ç„¡äººé‹å–¶ã¸</span></h1>
-            <p>200ä½“ä»¥ä¸Šã®AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆã‚’è‡ªç¤¾é‹ç”¨ã™ã‚‹ä¼æ¥­ãŒã€ãã®ãƒã‚¦ãƒã‚¦ã‚’æä¾›ã€‚æ¥­å‹™è‡ªå‹•åŒ–ã‚’é€šã˜ãŸç”Ÿç”§æ€§é©å‘½ã‚’å®Ÿç¾ã—ã¾ã™ã€‚</p>
-            <a href="#contact" class="cta-button">ä»Šã™ãç›¸è«‡ã™ã‚‹</a>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services">
-        <div class="container">
-            <h2>ã‚µãƒ¼ãƒ“ã‚¹ãƒ—ãƒ©ãƒ³</h2>
-            <p class="section-subtitle">å¾¡ç¤¾ã®æˆé•·æ®µéšã«åˆã‚ã›ãŸã€3ã¤ã®ãƒ—ãƒ©ãƒ³ã‚’ã”ç”¨æ„ã—ã¦ã„ã¾ã™</p>
-
-            <div class="services-grid">
-                <!-- Starter Plan -->
-                <div class="service-card">
-                    <h3>Starter</h3>
-                    <div class="service-price">æœˆé¡ Â¥98,000</div>
-                    <ul class="service-features">
-                        <li>AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆ 3ä½“æ§‹ç¯‰</li>
-                        <li>åŸºæœ¬ç›£è¦–ãƒ»ãƒ˜ãƒ«ã‚¹ãƒã‚§ãƒƒã‚¯</li>
-                        <li>æœˆæ¬¡ãƒ¬ãƒãƒ¼ãƒˆæä¾›</li>
-                        <li>ãƒ¡ãƒ¼ãƒ«ã‚µãƒãƒ¼ãƒˆ</li>
-                        <li>åˆæœŸæ§‹ç¯‰ã‚µãƒãƒ¼ãƒˆ</li>
-                    </ul>
-                    <a href="#contact" class="cta-button">ãƒ—ãƒ©ãƒ³ã‚’é¸æŠ</a>
-                </div>
-
-                <!-- Business Plan -->
-                <div class="service-card" style="border-color: #c8a882; background: rgba(200, 168, 130, 0.15);">
-                    <h3>Business</h3>
-                    <div class="service-price">æœˆé¡ Â¥298,000</div>
-                    <ul class="service-features">
-                        <li>AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆ 10ä½“æ§‹ç¯‰</li>
-                        <li>24æ™‚é–“ç›£è¦—ãƒ»ã‚¢ãƒ©ãƒ¼ãƒˆ</li>
-                        <li>Slacké€£æº</li>
-                        <li>é€±æ¬¡æœ€é©åŒ–ææ¡ˆ</li>
-                        <li>å„ªå…ˆã‚µãƒãƒ¼ãƒˆ</li>
-                        <li>ãƒ‘ãƒ•ã‚©ãƒ¼ãƒãƒ³ã‚¹ã€†æ</li>
-                    </ul>
-                    <a href="#contact" class="cta-button">ãƒ—ãƒ©ãƒ³ã‚’é¸æŠ</a>
-                </div>
-
-                <!-- Enterprise Plan -->
-                <div class="service-card">
-                    <h3>Enterprise</h3>
-                    <div class="service-price">æœˆé¡ Â¥980,000</div>
-                    <ul class="service-features">
-                        <li>AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆ 50ä½“ä»¥ä¸Š</li>
-                        <li>å®Œå…¨ã‚«ã‚¹ã‚¿ãƒ æ§‹ç¯‰</li>
-                        <li>å°‚ä»»ã‚µãƒãƒ¼ãƒˆãƒãƒ¼ãƒ </li>
-                        <li>SLA 99.9%ä¿è¨¼</li>
-                        <li>æ—¥æ¬¡æœ€é©åŒ–</li>
-                        <li>APIé€£æºãƒ»ã‚«ã‚¹ã‚¿ãƒ æ©Ÿèƒ½</li>
-                    </ul>
-                    <a href="#contact" class="cta-button">ãƒ—ãƒ©ãƒ³ã‚’é¸æŠ</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Results Section -->
-    <section id="results">
-        <div class="container">
-            <h2>å®Ÿç¸¾</h2>
-            <p class="section-subtitle">200ä½“ã®AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆé‹ç”¨ã§å®Ÿè¨¼ã•ã‚ŒãŸæˆæœ</p>
-
-            <div class="results-content">
-                <div class="results-text">
-                    <h3>è‡ªç¤¾é‹ç”¨ã§ç¢ºç«‹ã—ãŸ<br>å®Ÿè¡Œå¯èƒ½ãªã‚·ã‚¹ãƒ†ãƒ </h3>
-                    <p>MIRAI Inc.ã§ã¯ç‹¬è‡ªã«200ä½“ä»¥ä¸Šã®AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆã‚’æ§‹ç¯‰ãƒ»é‹ç”¨ã—ã¦ãã¾ã—ãŸã€‚ãã®éç¨‹ã§æœ€é©ãªãƒ—ãƒ­ã‚»ã‚¹ã€é‹ç”¨æ–¹æ³•ã€ãƒˆãƒ¬ãƒ³ãƒ‰è¿½å¾“ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ ã‚’ç¢ºç«‹ã—ã¾ã—ãŸã€‚</p>
-                    <p>å½“ç¤¾ã®ã‚µãƒ¼ãƒ“ã‚¹ã¯ã€å®Ÿè¨¼æ¸ˆã¿ã®çµŒé¨“ã¨ãƒã‚¦ãƒã‚¦ã‚’ãƒ™ãƒ¼ã‚¹ã«ã—ã¦ã„ã‚‹ãŸã‚ã€å°å…¥ä¼æ¥­ã¯å³åº§ã«åŠ¹æœã‚’å®Ÿæ„Ÿã§ãã¾ã™ã€‚</p>
-                </div>
-                <div class="stats-grid">
-                    <div class="stat">
-                        <div class="stat-number">200+</div>
-                        <div class="stat-label">AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆè‡ªç¤¾é‹ç”¨</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">99.7%</div>
-                        <div class="stat-label">ç¨¼åƒç‡</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">54x</div>
-                        <div class="stat-label">ãƒˆãƒƒãƒ—ãƒ»ãƒœãƒˆãƒ ç”Ÿç”§æ€§å·®</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">150%</div>
-                        <div class="stat-label">å¹³å‡ROI</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Process Section -->
-    <section id="process">
-        <div class="container">
-            <h2>å°å…¥ãƒ—ãƒ­ã‚»ã‚¹</h2>
-            <p class="section-subtitle">ã‚·ãƒ³ãƒ—ãƒ«ä¸”ã¤å®Ÿè¡Œé‡è¦–ã®4æ®µéšãƒ—ãƒ­ã‚»ã‚¹</p>
-
-            <div class="process-steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h3>ãƒ’ã‚¢ãƒªãƒ³ã‚°</h3>
-                    <p>å¾¡ç¤¾ã®æ¥­å‹™å†…å®¹ã€èª²é¡Œã€ç›®æ¨™ã‚’ãƒ’ã‚¢ãƒªãƒ³ã‚°ã—ã€AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆå°å…¥ã§ã®æœ€é©ãªã‚¢ãƒ—ãƒ­ãƒ¼ãƒã‚’æ¤œè¨ã—ã¾ã™ã€‚</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h3>è¨­è¨ˆ</h3>
-                    <p>å°å…¥ã™ã‚‹ã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆã®æ•°ã€å½¹å‰²ã€é€£æºæ–¹æ³•ã‚’è¨­è¨ˆã€‚å®Ÿè£…ãƒ­ãƒ¼ãƒ‰ãƒãƒƒãƒ—ã‚’æç¤ºã—ã¾ã™ã€‚</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h3>æ§‹ç¯‰</h3>
-                    <p>AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆã®æ§‹ç¯‰ã¨è²´ç¤¾ã‚·ã‚¹ãƒ†ãƒ ã¸ã®çµ±åˆã€‚ãƒ†ã‚¹ãƒˆã‚’å®Ÿæ–½ã—ã€æœ¬ç•ªç’°å¢ƒã¸ã®ãƒ‡ãƒ—ãƒ­ã‚¤ã‚’è¡Œã„ã¾ã™ã€‚</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <h3>é‹ç”¨ãƒ»æœ€é©åŒ–</h3>
-                    <p>ç¶™ç¶šçš„ãªç›£è¦–ã¨ãƒ‘ãƒ•ã‚©ãƒ¼ãƒãƒ³ã‚¹æœ€é©åŒ–ã€‚æ¯æ—¥ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆã—ã€å¸¸ã«æœ€æ–°çŠ¶æ…‹ã‚’ä¿ã¡ã¾ã™ã€‚</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Case Studies Section -->
-    <section id="cases">
-        <div class="container">
-            <h2>å°å…¥äº‹ä¾‹</h2>
-            <p class="section-subtitle">æ§˜ã€…ãªæ¥­ç•Œã§ã®æˆåŠŸäº‹ä¾‹ã‚’ã”ç´¹ä»‹</p>
-
-            <div class="case-studies">
-                <!-- Case Study 1 -->
-                <div class="case-study">
-                    <div class="company-name">é‡‘èãƒ»æ±ºæ¸ˆä¼æ¥­ Aç¤¾</div>
-                    <h3>æœˆé–“200ä¸‡ä»¶ã®å–å¼•ç›£è¦–ã‚’è‡ªå‹•åŒ–</h3>
-                    <p>ä¸æ­£å–å¼•æ¤œçŸ¥ã¨ç•°å¸¸åˆ¤å®šã‚’8ä½“ã®AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆã§è‡ªå‹•åŒ–ã€‚äººçš„ãƒŸã‚¹ã‚’98%å‰Šæ¸›ã—ã€å¯¾å¿œæ™‚é–“ã‚’60%çŸ­ç¸®ã—ã¾ã—ãŸã€‚</p>
-                    <div class="case-result">æ¥­å‹™åŠ¹ç‡ãŒ5å€å‘ä¸Š</div>
-                </div>
-
-                <!-- Case Study 2 -->
-                <div class="case-study">
-                    <div class="company-name">ECãƒ»ç‰©æµä¼æ¥­ Bç¤¾</div>
-                    <h3>åœ¨åº«ç®¡ç†ã¨é…é€æœ€é©åŒ–ã‚’AIåŒ–</h3>
-                    <p>15ä½“ã®ã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆã§åœ¨åº«äºˆæ¸¬ã€é…é€ãƒ«ãƒ¼ãƒˆæœ€é©åŒ–ã€é¡§å®¢å•ã„åˆã‚ã›å¯¾å¿œã‚’ä¸€å…ƒåŒ–ã€‚é…é€ã‚³ã‚¹ãƒˆã‚’35%å‰Šæ¸›ã—ã¾ã—ãŸã€‚</p>
-                    <div class="case-result">å¹´é–“1.2å„„å††ã®ã‚³ã‚¹ãƒˆå‰Šæ¸›</div>
-                </div>
-
-                <!-- Case Study 3 -->
-                <div class="case-study">
-                    <div class="company-name">ã‚«ã‚¹ã‚¿ãƒãƒ¼ã‚µãƒ¼ãƒ“ã‚¹ã‚­æ¥­ Cç¤¾</div>
-                    <h3>24æ™‚é–’O
-¯
-ç
-ÿ{ó
-×wó#»–º3–£¢«–.W–2Xğ½ Ìø(€€€€€€€€€€€€€€€€€€€€ñÀøÄË’öO»{¯§Ï
-Ëó
-ã
-£ó
-ã
-ŸÏ#Ÿš^—’â·–’s¦ZO
-K–V?
-?k–¾û–şs–"wšr–V?–B#
-?o¢šÆë:¼äÄ—¯¦S_û_ğ½Àø(€€€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰…Í”µÉ•ÍÕ±Ğˆû¦†Ÿ–º‹šê¢ÚÏ–ê›0àÜ—/
-$äĞ—ã–BG’â(ğ½‘¥Øø(€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€ğ½‘¥Øø(€€€€ğ½Í•Ñ¥½¸ø((€€€€ğ„´´½¹Ñ…ĞM•Ñ¥½¸€´´ø(€€€€ñÍ•Ñ¥½¸¥ô‰½¹Ñ…Ğˆø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰½¹Ñ…¥¹•Èˆø(€€€€€€€€€€€€ñ Èû+–YW–B#
-?lğ½ Èø(€€€€€€€€€€€€ñÀ±…ÍÌô‰Í•Ñ¥½¸µÍÕ‰Ñ¥Ñ±”ˆù'
-£ó
-ã
-ŸÏ#–Â;–—¯“›Snã¢®/?ƒWğ½Àø((€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰½¹Ñ…Ğµ½¹Ñ…¥¹•Èˆø(€€€€€€€€€€€€€€€€ñ™½É´¥ô‰½¹Ñ…Ñ½É´ˆø(€€€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½É´µÉ½ÕÀˆø(€€€€€€€€€€€€€€€€€€€€€€€€ñ±…‰•°™½Èô‰¹…µ”ˆû+–B7–&4ğ½±…‰•°ø(€€€€€€€€€€€€€€€€€€€€€€€€ñ¥¹ÁÕĞÑåÁ”ô‰Ñ•áĞˆ¥ô‰¹…µ”ˆ¹…µ”ô‰¹…µ”ˆÉ•ÅÕ¥É•ø(€€€€€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½É´µÉ½ÕÀˆø(€€€€€€€€€€€€€€€€€€€€€€€€ñ±…‰•°™½Èô‰•µ…¥°ˆû‡ó¯
-‹'³
-äğ½±…‰•°ø(€€€€€€€€€€€€€€€€€€€€€€€€ñ¥¹ÁÕĞÑåÁ”ô‰•µ…¥°ˆ¥ô‰•µ…¥°ˆ¹…µ”ô‰•µ…¥°ˆÉ•ÅÕ¥É•ø(€€€€€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½É´µÉ½ÕÀˆø(€€€€€€€€€€€€€€€€€€€€€€€€ñ±…‰•°™½Èô‰½µÁ…¹äˆû’òš–·–B4ğ½±…‰•°ø(€€€€€€€€€€€€€€€€€€€€€€€€ñ¥¹ÁÕĞÑåÁ”ô‰Ñ•áĞˆ¥ô‰½µÁ…¹äˆ¹…µ”ô‰½µÁ…¹äˆÉ•ÅÕ¥É•ø(€€€€€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½É´µÉ½ÕÀˆø(€€€€€€€€€€€€€€€€€€€€€€€€ñ±…‰•°™½Èô‰µ•ÍÍ…”ˆû+–V?–B#
-?o––ºäğ½±…‰•°ø(€€€€€€€€€€€€€€€€€€€€€€€€ñÑ•áÑ…É•„¥ô‰µ•ÍÍ…”ˆ¹…µ”ô‰µ•ÍÍ…”ˆÉ•ÅÕ¥É•øğ½Ñ•áÑ…É•„ø(€€€€€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸ÑåÁ”ô‰ÍÕ‰µ¥Ğˆ±…ÍÌô‰™½É´µÍÕ‰µ¥Ğˆû¦’ş‡g
-,ğ½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€€€ğ½™½É´ø(€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€ğ½‘¥Øø(€€€€ğ½Í•Ñ¥½¸ø((€€€€ğ„´´½½Ñ•È€´´ø(€€€€ñ™½½Ñ•Èø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰½¹Ñ…¥¹•Èˆø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½½Ñ•Èµ½¹Ñ•¹Ğˆø(€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½½Ñ•ÈµÍ•Ñ¥½¸ˆø(€€€€€€€€€€€€€€€€€€€€ñ Ğù5%I$%¹Œ¸ğ½ Ğø(€€€€€€€€€€€€€€€€€€€€ñÀù'
-£ó
-ã
-ŸÏ#–Â;–—
-×óO
-äñ‰Èûš²‡’â[’î»¢«–.W–2[
-K–º>øğ½Àø(€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½½Ñ•ÈµÍ•Ñ¥½¸ˆø(€€€€€€€€€€€€€€€€€€€€ñ Ğû
-×óO
-äğ½ Ğø(€€€€€€€€€€€€€€€€€€€€ñÀøñ„¡É•˜ôˆÍ•ÉÙ¥•ÌˆùMÑ…ÉÑ•Èğ½„øğ½Àø(€€€€€€€€€€€€€€€€€€€€ñÀøñ„¡É•˜ôˆÍ•ÉÙ¥•Ìˆù	ÕÍ¥¹•ÍÌğ½„øğ½Àø(€€€€€€€€€€€€€€€€€€€€ñÀøñ„¡É•˜ôˆÍ•ÉÙ¥•Ìˆù¹Ñ•ÉÁÉ¥Í”ğ½„øğ½Àø(€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½½Ñ•ÈµÍ•Ñ¥½¸ˆø(€€€€€€€€€€€€€€€€€€€€ñ Ğû’òk’ûš–‚Äğ½ Ğø(€€€€€€€€€€€€€€€€€€€€ñÀøñ„¡É•˜ôˆÁÉ½•ÍÌˆû–Â;–—_·
-ï
-äğ½„øğ½Àø(€€€€€€€€€€€€€€€€€€€€ñÀøñ„¡É•˜ôˆ…Í•Ìˆû–Â;–—’ê/’ú,ğ½„øğ½Àø(€€€€€€€€€€€€€€€€€€€€ñÀøñ„¡É•˜ôˆ½¹Ñ…Ğˆû+–V?–B#
-?lğ½„øğ½Àø(€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½½Ñ•Èµ‰½ÑÑ½´ˆø(€€€€€€€€€€€€€€€€ñÀø™½Áäì€ÈÀÈØ5%I$%¹Œ¸±°É¥¡ÑÌÉ•Í•ÉÙ•¸ğ½Àø(€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€ğ½‘¥Øø(€€€€ğ½™½½Ñ•Èø((€€€€ñÍÉ¥ÁĞø(€€€€€€€€¼¼Mµ½½Ñ ÍÉ½±°¡…¹‘±¥¹œ™½È¡…Í ±¥¹­Ì€¡…±É•…‘ä¡…¹‘±•‰ä¡Ñµ°ÍÉ½±°µ‰•¡…Ù¥½È¤(€€€€€€€‘½Õµ•¹Ğ¹ÅÕ•ÉåM•±•Ñ½É±° …m¡É•™xôˆŒ‰tœ¤¹™½É… ¡…¹¡½È€ôøì(€€€€€€€€€€€…¹¡½È¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ±¥¬œ°™Õ¹Ñ¥½¸€¡”¤ì(€€€€€€€€€€€€€€€”¹ÁÉ•Ù•¹Ñ•™…Õ±Ğ ¤ì(€€€€€€€€€€€€€€€½¹ÍĞÑ…É•Ğ€ô‘½Õµ•¹Ğ¹ÅÕ•ÉåM•±•Ñ½È¡Ñ¡¥Ì¹•ÑÑÑÉ¥‰ÕÑ” ¡É•˜œ¤¤ì(€€€€€€€€€€€€€€€¥˜€¡Ñ…É•Ğ¤ì(€€€€€€€€€€€€€€€€€€€Ñ…É•Ğ¹ÍÉ½±±%¹Ñ½Y¥•Ü¡ì(€€€€€€€€€€€€€€€€€€€€€€€‰•¡…Ù¥½Èè€Íµ½½Ñ œ°(€€€€€€€€€€€€€€€€€€€€€€€‰±½¬è€ÍÑ…ÉĞœ(€€€€€€€€€€€€€€€€€€€ô¤ì(€€€€€€€€€€€€€€€ô(€€€€€€€€€€€ô¤ì(€€€€€€€ô¤ì((€€€€€€€€¼¼…‘”µ¥¸…¹¥µ…Ñ¥½¸½¸ÍÉ½±°(€€€€€€€½¹ÍĞ½‰Í•ÉÙ•É=ÁÑ¥½¹Ì€ôì(€€€€€€€€€€€Ñ¡É•Í¡½±è€À¸Ä°(€€€€€€€€€€€É½½Ñ5…É¥¸è€œÁÁà€ÁÁà€´ÔÁÁà€ÁÁàœ(€€€€€€€ôì((€€€€€€€½¹ÍĞ½‰Í•ÉÙ•È€ô¹•Ü%¹Ñ•ÉÍ•Ñ¥½¹=‰Í•ÉÙ•È¡™Õ¹Ñ¥½¸¡•¹ÑÉ¥•Ì¤ì(€€€€€€€€€€€•¹ÑÉ¥•Ì¹™½É… ¡•¹ÑÉä€ôøì(€€€€€€€€€€€€€€€¥˜€¡•¹ÑÉä¹¥Í%¹Ñ•ÉÍ•Ñ¥¹œ¤ì(€€€€€€€€€€€€€€€€€€€•¹ÑÉä¹Ñ…É•Ğ¹±…ÍÍ1¥ÍĞ¹…‘ ™…‘”µ¥¸œ¤ì(€€€€€€€€€€€€€€€€€€€½‰Í•ÉÙ•È¹Õ¹½‰Í•ÉÙ”¡•¹ÑÉä¹Ñ…É•Ğ¤ì(€€€€€€€€€€€€€€€ô(€€€€€€€€€€€ô¤ì(€€€€€€€ô°½‰Í•ÉÙ•É=ÁÑ¥½¹Ì¤ì((€€€€€€€‘½Õµ•¹Ğ¹ÅÕ•ÉåM•±•Ñ½É±° œ¹Í•ÉÙ¥”µ…É°€¹…Í”µÍÑÕ‘ä°€¹ÍÑ…Ğ°€¹ÍÑ•Àœ¤¹™½É… ¡•°€ôøì(€€€€€€€€€€€½‰Í•ÉÙ•È¹½‰Í•ÉÙ”¡•°¤ì(€€€€€€€ô¤ì((€€€€€€€€¼¼½É´ÍÕ‰µ¥ÍÍ¥½¸İ¥Ñ ½ÉµÍÁÉ•”(€€€€€€€‘½Õµ•¹Ğ¹•Ñ±•µ•¹Ñ	å% ½¹Ñ…Ñ½É´œ¤¹…‘‘Ù•¹Ñ1¥ÍÑ•¹•È ÍÕ‰µ¥Ğœ°™Õ¹Ñ¥½¸¡”¤ì(€€€€€€€€€€€”¹ÁÉ•Ù•¹Ñ•™…Õ±Ğ ¤ì((€€€€€€€€€€€½¹ÍĞ™½Éµ…Ñ„€ô¹•Ü½Éµ…Ñ„¡Ñ¡¥Ì¤ì((€€€€€€€€€€€™•Ñ  ¡ÑÑÁÌè¼½™½ÉµÍÁÉ•”¹¥¼½˜½áåéÁÅ­áäœ°ì(€€€€€€€€€€€€€€€µ•Ñ¡½è€A=MPœ°(€€€€€€€€€€€€€€€‰½‘äè™½Éµ…Ñ„°(€€€€€€€€€€€€€€€¡•…‘•ÉÌèì(€€€€€€€€€€€€€€€€€€€€•ÁĞœè€…ÁÁ±¥…Ñ¥½¸½©Í½¸œ(€€€€€€€€€€€€€€€ô(€€€€€€€€€€€ô¤(€€€€€€€€€€€€¹Ñ¡•¸¡É•ÍÁ½¹Í”€ôøì(€€€€€€€€€€€€€€€¥˜€¡É•ÍÁ½¹Í”¹½¬¤ì(€€€€€€€€€€€€€€€€€€€…±•ÉĞ Ÿ+–V?–B#
-?o
-+3£S[ûgŠë¢ª7‡ó¯
-K+¦
-+_û_œ¤ì(€€€€€€€€€€€€€€€€€€€‘½Õµ•¹Ğ¹•Ñ±•µ•¹Ñ	å% ½¹Ñ…Ñ½É´œ¤¹É•Í•Ğ ¤ì(€€€€€€€€€€€€€€€ô•±Í”ì(€€€€€€€€€€€€€€€€€€€…±•ÉĞ Ÿ¦’ş‡¯–’ÇšV__û_
-’â–ê›¢¦›_›?ƒWœ¤ì(€€€€€€€€€€€€€€€ô(€€€€€€€€€€€ô¤(€€€€€€€€€€€€¹…Ñ ¡•ÉÉ½È€ôøì(€€€€€€€€€€€€€€€…±•ÉĞ Ÿ
-£§ó3fëR_û_œ¤ì(€€€€€€€€€€€€€€€½¹Í½±”¹•ÉÉ½È ÉÉ½Èèœ°•ÉÉ½È¤ì(€€€€€€€€€€€ô¤ì(€€€€€€€ô¤ì(€€€€ğ½ÍÉ¥ÁĞø(ğ½‰½‘äø(ğ½¡Ñµ°ø(
-<section id="contact" style="padding:80px 20px;background:#06060a;border-top:1px solid rgba(200,168,130,0.15)">
-<div style="max-width:640px;margin:0 auto">
-<h2 style="color:#c8a882;font-size:28px;font-weight:300;text-align:center;margin-bottom:12px;letter-spacing:2px">CONTACT</h2>
-<p style="color:#888;text-align:center;font-size:14px;margin-bottom:48px">AI agent deployment consultation and estimates</p>
-<form action="https://formspree.io/f/xyzpqkxy" method="POST">
-<div style="margin-bottom:24px"><label style="display:block;color:#666;font-size:12px;letter-spacing:1px;margin-bottom:8px">NAME</label><input type="text" name="name" required style="width:100%;padding:12px 16px;background:#0a0a0f;border:1px solid rgba(200,168,130,0.2);color:#e8e8e8;font-size:15px;border-radius:2px;outline:none;box-sizing:border-box"></div>
-<div style="margin-bottom:24px"><label style="display:block;color:#666;font-size:12px;letter-spacing:1px;margin-bottom:8px">EMAIL</label><input type="email" name="email" required style="width:100%;padding:12px 16px;background:#0a0a0f;border:1px solid rgba(200,168,130,0.2);color:#e8e8e8;font-size:15px;border-radius:2px;outline:none;box-sizing:border-box"></div>
-<div style="margin-bottom:24px"><label style="display:block;color:#666;font-size:12px;letter-spacing:1px;margin-bottom:8px">COMPANY</label><input type="text" name="company" style="width:100%;padding:12px 16px;background:#0a0a0f;border:1px solid rgba(200,168,130,0.2);color:#e8e8e8;font-size:15px;border-radius:2px;outline:none;box-sizing:border-box"></div>
-<div style="margin-bottom:32px"><label style="display:block;color:#666;font-size:12px;letter-spacing:1px;margin-bottom:8px">MESSAGE</label><textarea name="message" rows="5" required style="width:100%;padding:12px 16px;background:#0a0a0f;border:1px solid rgba(200,168,130,0.2);color:#e8e8e8;font-size:15px;border-radius:2px;outline:none;resize:vertical;box-sizing:border-box;font-family:inherit"></textarea></div>
-<button type="submit" style="width:100%;padding:14px;background:transparent;border:1px solid #c8a882;color:#c8a882;font-size:14px;letter-spacing:2px;cursor:pointer;border-radius:2px;transition:all 0.3s">SUBMIT</button>
-</form>
-</div>
+<section class="hero"><div>
+<h1>AIã§ã€<strong>æ¥­å‹™ã®80%</strong>ã‚’<br>è‡ªå‹•åŒ–ã™ã‚‹ã€‚</h1>
+<p>MIRAI AI Agencyã¯ã€æœ€å…ˆç«¯ã®AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆæŠ€è¡“ã§<br>ã‚ãªãŸã®ãƒ“ã‚¸ãƒã‚¹ã‚ªãƒšãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æ ¹æœ¬ã‹ã‚‰å¤‰é©ã—ã¾ã™ã€‚</p>
+<a href="https://lin.ee/xxxxx" class="cta-btn">ç„¡æ–™ç›¸è«‡ã‚’äºˆç´„ã™ã‚‹</a>
+<span class="cta-sub">30åˆ†ã®ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ç›¸è«‡ / å®Œå…¨ç„¡æ–™</span>
+</div></section>
+<div class="container"><div class="stats">
+<div class="stat"><div class="stat-num">100+</div><div class="stat-label">æœˆé–“å‰Šæ¸›æ™‚é–“</div></div>
+<div class="stat"><div class="stat-num">85%</div><div class="stat-label">ç²—åˆ©ç‡</div></div>
+<div class="stat"><div class="stat-num">24/7</div><div class="stat-label">ç¨¼åƒæ™‚é–“</div></div>
+</div></div>
+<section><div class="container">
+<div class="section-label">Services</div>
+<h2 class="section-title">æä¾›ã‚µãƒ¼ãƒ“ã‚¹</h2>
+<div class="services-grid">
+<div class="service"><div class="service-num">01</div><h3>SNSå®Œå…¨è‡ªå‹•é‹ç”¨</h3><p>X/Instagram/TikTokã®æŠ•ç¨¿ä¼ç”»ãƒ»ä½œæˆãƒ»ã‚¹ã‚±ã‚¸ãƒ¥ãƒ¼ãƒ«æŠ•ç¨¿ãƒ»ã‚¨ãƒ³ã‚²ãƒ¼ã‚¸ãƒ¡ãƒ³ãƒˆåˆ†æã‚’AIãŒ24æ™‚é–“è‡ªå‹•ã§å®Ÿè¡Œã€‚äººé–“ã®ä»‹åœ¨ã‚¼ãƒ­ã§æœˆé–“100æŠ•ç¨¿ä»¥ä¸Šã‚’å®‰å®šé‹ç”¨ã€‚</p></div>
+<div class="service"><div class="service-num">02</div><h3>ã‚³ãƒ³ãƒ†ãƒ³ãƒ„è‡ªå‹•ç”Ÿæˆ</h3><p>ãƒ–ãƒ­ã‚°è¨˜äº‹ãƒ»ãƒ¡ãƒ«ãƒã‚¬ãƒ»LPãƒ»ã‚»ãƒ¼ãƒ«ã‚¹ãƒ¬ã‚¿ãƒ¼ã‚’AIãŒè‡ªå‹•ç”Ÿæˆã€‚SEOæœ€é©åŒ–æ¸ˆã¿ã®é«˜å“è³ªã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’æœˆé–“50æœ¬ä»¥ä¸Šé‡ç”£ã€‚</p></div>
+<div class="service"><div class="service-num">03</div><h3>æ¥­å‹™ãƒ—ãƒ­ã‚»ã‚¹è‡ªå‹•åŒ–</h3><p>è¦‹ç©æ›¸ä½œæˆãƒ»è«‹æ±‚å‡¦ç†ãƒ»é¡§å®¢å¯¾å¿œãƒ»ãƒ‡ãƒ¼ã‚¿å…¥åŠ›ãªã©ã€å®šå‹æ¥­å‹™ã‚’AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆãŒä»£è¡Œã€‚æœˆ100æ™‚é–“ä»¥ä¸Šã®å·¥æ•°å‰Šæ¸›ã‚’å®Ÿç¾ã€‚</p></div>
+<div class="service"><div class="service-num">04</div><h3>AIæˆ¦ç•¥ã‚³ãƒ³ã‚µãƒ«ãƒ†ã‚£ãƒ³ã‚°</h3><p>å¾¡ç¤¾ã®æ¥­å‹™ãƒ•ãƒ­ãƒ¼ã‚’åˆ†æã—ã€AIå°å…¥ã«ã‚ˆã‚‹æœ€å¤§ROIãƒã‚¤ãƒ³ãƒˆã‚’ç‰¹å®šã€‚å°å…¥ã‹ã‚‰é‹ç”¨å®šç€ã¾ã§ä¸€è²«ã‚µãƒãƒ¼ãƒˆã€‚</p></div>
+</div></div></section>
+<section><div class="container">
+<div class="section-label">Pricing</div>
+<h2 class="section-title">æ–™é‡‘ãƒ—ãƒ©ãƒ³</h2>
+<div class="pricing-grid">
+<div class="price-card"><div class="price-name">Starter</div><div class="price-amount">Â¥50,000 <span>/æœˆ</span></div><p class="price-desc">ã¾ãšã¯1ã¤ã®æ¥­å‹™ã‹ã‚‰è‡ªå‹•åŒ–ã‚’å§‹ã‚ãŸã„æ–¹ã«ã€‚</p><ul class="price-features"><li>SNS 1ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ è‡ªå‹•é‹ç”¨</li><li>æœˆé–“30æŠ•ç¨¿</li><li>æœˆæ¬¡ãƒ¬ãƒãƒ¼ãƒˆ</li><li>ãƒãƒ£ãƒƒãƒˆã‚µãƒãƒ¼ãƒˆ</li></ul><a href="https://lin.ee/xxxxx" class="price-btn">ç›¸è«‡ã™ã‚‹</a></div>
+<div class="price-card featured"><div class="price-name">Growth</div><div class="price-amount">Â¥100,000 <span>/æœˆ</span></div><p class="price-desc">æœ¬æ ¼çš„ã«AIè‡ªå‹•åŒ–ã‚’å°å…¥ã—ã€ç«¶åˆã¨å·®ã‚’ã¤ã‘ãŸã„æ–¹ã«ã€‚</p><ul class="price-features"><li>SNS 3ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ è‡ªå‹•é‹ç”¨</li><li>ã‚³ãƒ³ãƒ†ãƒ³ãƒ„è‡ªå‹•ç”Ÿæˆï¼ˆæœˆ50æœ¬ï¼‰</li><li>æ¥­å‹™ãƒ—ãƒ­ã‚»ã‚¹è‡ªå‹•åŒ– 1ä»¶</li><li>é€±æ¬¡ãƒ¬ãƒãƒ¼ãƒˆ + æœˆ1å›MTG</li></ul><a href="https://lin.ee/xxxxx" class="price-btn primary">ç›¸è«‡ã™ã‚‹</a></div>
+<div class="price-card"><div class="price-name">Enterprise</div><div class="price-amount">Â¥300,000 <span>/æœˆ</span></div><p class="price-desc">å…¨ç¤¾çš„ãªAIå¤‰é©ã‚’æ¨é€²ã—ãŸã„ä¼æ¥­æ§˜å‘ã‘ã€‚</p><ul class="price-features"><li>å…¨SNSãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ å¯¾å¿œ</li><li>ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ç„¡åˆ¶é™ç”Ÿæˆ</li><li>æ¥­å‹™ãƒ—ãƒ­ã‚»ã‚¹è‡ªå‹•åŒ– ç„¡åˆ¶é™</li><li>å°‚ä»»æ‹…å½“ + é€±æ¬¡MTG</li></ul><a href="https://lin.ee/xxxxx" class="price-btn">ç›¸è«‡ã™ã‚‹</a></div>
+</div></div></section>
+<section><div class="container">
+<div class="section-label">Process</div>
+<h2 class="section-title">å°å…¥ãƒ•ãƒ­ãƒ¼</h2>
+<div class="process-list">
+<div class="process-item"><div></div><div><h3>ç„¡æ–™ç›¸è«‡</h3><p>30åˆ†ã®ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ãƒ’ã‚¢ãƒªãƒ³ã‚°ã§ã€å¾¡ç¤¾ã®èª²é¡Œã¨ç›®æ¨™ã‚’æŠŠæ¡ã—ã¾ã™ã€‚</p></div></div>
+<div class="process-item"><div></div><div><h3>è‡ªå‹•åŒ–è¨­è¨ˆ</h3><p>æ¥­å‹™ãƒ•ãƒ­ãƒ¼ã‚’åˆ†æã—ã€AIå°å…¥ã®å„ªå…ˆé †ä½ã¨ROIã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æç¤ºã€‚</p></div></div>
+<div class="process-item"><div></div><div><h3>æ§‹ç¯‰ãƒ»ãƒ†ã‚¹ãƒˆ</h3><p>AIã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆã®æ§‹ç¯‰ã¨2é€±é–“ã®ãƒ†ã‚¹ãƒˆé‹ç”¨ã€‚å“è³ªã‚’ç¢ºèªã—ã¦ã‹ã‚‰æœ¬ç¨¼åƒã€‚</p></div></div>
+<div class="process-item"><div></div><div><h3>æœ¬ç¨¼åƒãƒ»æ”¹å–„</h3><p>æœ¬ç•ªç’°å¢ƒã§ç¨¼åƒé–‹å§‹ã€‚ãƒ‡ãƒ¼ã‚¿ã«åŸºã¥ãç¶™ç¶šçš„ãªæ”¹å–„ã§æˆæœã‚’æœ€å¤§åŒ–ã€‚</p></div></div>
+</div></div></section>
+<section class="cta-section">
+<h2>ã¾ãšã¯ç„¡æ–™ç›¸è«‡ã‹ã‚‰ã€‚</h2>
+<p>AIãŒã‚ãªãŸã®ãƒ“ã‚¸ãƒã‚¹ã§ä½•ã‚’è‡ªå‹•åŒ–ã§ãã‚‹ã‹ã€30åˆ†ã§ãŠä¼ãˆã—ã¾ã™ã€‚</p>
+<a href="https://lin.ee/xxxxx" class="cta-btn">ç„¡æ–™ç›¸è«‡ã‚’äºˆç´„ã™ã‚‹</a>
+<span class="cta-sub">å£²ã‚Šè¾¼ã¿ã¯ä¸€åˆ‡ã‚ã‚Šã¾ã›ã‚“</span>
 </section>
+<footer><p>&copy; 2026 MIRAI Inc. All rights reserved.</p></footer>
+</body>
+                                                          </html>
