@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIRAI AI Agency | 2026年5月 日次収益予測</title>
+<meta name="description" content="MIRAI AI Agency 2026年5月の日次売上予測。既存MRR ¥900,000、新規獲得想定を織り込んだ日別フォーキャスト。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--surface:#111;--border:#1a1a1a;--text:#e8e8e8;--muted:#888;--accent:#fff;--pos:#6ee7b7;--neu:#93c5fd;--warn:#fbbf24}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+header{padding:64px 24px 32px;border-bottom:1px solid var(--border)}
+header .eyebrow{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px}
+header h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:300;letter-spacing:-.02em;margin-bottom:12px}
+header h1 strong{font-weight:700}
+header p{color:var(--muted);font-size:.95rem;max-width:720px}
+.back{display:inline-block;margin-top:24px;font-size:.85rem;color:var(--muted)}
+.back:hover{color:var(--accent)}
+section{padding:64px 0}
+.section-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:16px}
+.section-title{font-size:1.4rem;font-weight:400;margin-bottom:32px;letter-spacing:-.01em}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.kpi{background:var(--bg);padding:32px 24px}
+.kpi-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.kpi-value{font-size:1.8rem;font-weight:200;letter-spacing:-.02em}
+.kpi-value span{font-size:.85rem;color:var(--muted);font-weight:400;margin-left:4px}
+.kpi-delta{font-size:.8rem;color:var(--pos);margin-top:8px}
+.assumptions{background:var(--surface);border:1px solid var(--border);padding:32px}
+.assumptions h3{font-size:.95rem;font-weight:500;margin-bottom:16px}
+.assumptions ul{list-style:none}
+.assumptions li{padding:6px 0;font-size:.88rem;color:var(--muted);border-bottom:1px solid var(--border)}
+.assumptions li:last-child{border-bottom:none}
+.assumptions li::before{content:'—';margin-right:12px;color:#444}
+.assumptions li strong{color:var(--text);font-weight:500}
+.chart{background:var(--surface);border:1px solid var(--border);padding:24px;margin-bottom:32px}
+.chart-title{font-size:.85rem;color:var(--muted);margin-bottom:16px;text-transform:uppercase;letter-spacing:.1em}
+.bars{display:grid;grid-template-columns:repeat(31,1fr);gap:2px;align-items:end;height:180px;margin-bottom:8px}
+.bar{background:linear-gradient(to top,#2563eb33,#60a5fa);border-top:1px solid #93c5fd;min-height:2px;position:relative;transition:opacity .15s}
+.bar.signing{background:linear-gradient(to top,#059669aa,#6ee7b7);border-top-color:#6ee7b7}
+.bar.holiday{background:linear-gradient(to top,#44444466,#888);border-top-color:#aaa;opacity:.6}
+.bar:hover{opacity:.8}
+.bar-labels{display:grid;grid-template-columns:repeat(31,1fr);gap:2px;font-size:.6rem;color:var(--muted);text-align:center}
+.legend{display:flex;gap:24px;margin-top:16px;font-size:.75rem;color:var(--muted);flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px}
+.legend-swatch{width:10px;height:10px;display:inline-block}
+.legend-swatch.base{background:#60a5fa}
+.legend-swatch.sign{background:#6ee7b7}
+.legend-swatch.hol{background:#888;opacity:.6}
+table{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--surface);border:1px solid var(--border)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border)}
+th{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:500;background:#0e0e0e;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.holiday td{color:#777}
+tr.signing{background:#0d1a14}
+tr.signing td.event{color:var(--pos)}
+tr:hover td{background:#151515}
+.badge{display:inline-block;padding:2px 8px;border-radius:2px;font-size:.7rem;letter-spacing:.05em;margin-right:6px}
+.badge.starter{background:#1e3a8a33;color:#93c5fd;border:1px solid #1e40af55}
+.badge.growth{background:#14532d33;color:#6ee7b7;border:1px solid #15803d55}
+.badge.enterprise{background:#581c8733;color:#d8b4fe;border:1px solid #7e22ce55}
+.badge.holiday{background:#44444433;color:#aaa;border:1px solid #66666655}
+.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.scenario{background:var(--bg);padding:32px 24px}
+.scenario-name{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.scenario-amount{font-size:1.6rem;font-weight:200;margin-bottom:8px;letter-spacing:-.02em}
+.scenario-desc{font-size:.8rem;color:var(--muted);line-height:1.7}
+footer{padding:48px 24px;border-top:1px solid var(--border);text-align:center}
+footer p{font-size:.8rem;color:var(--muted)}
+@media(max-width:768px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .scenarios{grid-template-columns:1fr}
+  .bars,.bar-labels{grid-template-columns:repeat(31,minmax(10px,1fr))}
+  .bar-labels{font-size:.5rem}
+  table{font-size:.78rem}
+  th,td{padding:10px 8px}
+  .event-mobile-hide{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<div class="eyebrow">Revenue Forecast / May 2026</div>
+<h1><strong>2026年5月</strong> 日次収益予測</h1>
+<p>既存顧客MRRの日割り認識と、GW明け以降に想定される新規契約を織り込んだ日別フォーキャスト。会計基準は発生主義（Straight-line revenue recognition）。</p>
+<a href="index.html" class="back">← トップに戻る</a>
+</div>
+</header>
+
+<section>
+<div class="container">
+<div class="section-label">Summary</div>
+<h2 class="section-title">月次サマリー</h2>
+<div class="kpi-grid">
+<div class="kpi">
+<div class="kpi-label">月初 MRR</div>
+<div class="kpi-value">¥900,000</div>
+<div class="kpi-delta" style="color:var(--muted)">4月末実績</div>
+</div>
+<div class="kpi">
+<div class="kpi-label">5月末 MRR</div>
+<div class="kpi-value">¥1,700,000</div>
+<div class="kpi-delta">+¥800,000 / +88.9%</div>
+</div>
+<div class="kpi">
+<div class="kpi-label">5月 売上予測</div>
+<div class="kpi-value">¥1,248,387</div>
+<div class="kpi-delta">発生主義ベース</div>
+</div>
+<div class="kpi">
+<div class="kpi-label">新規契約数</div>
+<div class="kpi-value">8<span>件</span></div>
+<div class="kpi-delta">Starter 4 / Growth 3 / Ent. 1</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="section-label">Assumptions</div>
+<h2 class="section-title">前提条件</h2>
+<div class="assumptions">
+<h3>ベース条件</h3>
+<ul>
+<li><strong>既存顧客構成（4月末時点）</strong>：Starter 6社、Growth 3社、Enterprise 1社 → MRR ¥900,000</li>
+<li><strong>収益認識</strong>：契約ごとに月額を当該月の日数(31日)で日割り認識</li>
+<li><strong>解約率</strong>：0%（新興フェーズのため初期コホート維持を想定）</li>
+<li><strong>GW影響</strong>：5/2-5/6は商談・契約成立ゼロ、5/7から営業活動再開</li>
+<li><strong>新規獲得ペース</strong>：週1-2件、商談平均リードタイム2週間、成約は主に火/木</li>
+<li><strong>料金プラン</strong>：Starter ¥50,000 / Growth ¥100,000 / Enterprise ¥300,000（税抜）</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="section-label">Daily Trajectory</div>
+<h2 class="section-title">日次売上グラフ</h2>
+<div class="chart">
+<div class="chart-title">Daily Recognized Revenue (JPY)</div>
+<div class="bars" id="bars"></div>
+<div class="bar-labels" id="barLabels"></div>
+<div class="legend">
+<div class="legend-item"><span class="legend-swatch base"></span>通常日（既存MRR日割り）</div>
+<div class="legend-item"><span class="legend-swatch sign"></span>新規契約発生日</div>
+<div class="legend-item"><span class="legend-swatch hol"></span>GW・祝日</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="section-label">Daily Breakdown</div>
+<h2 class="section-title">日次明細</h2>
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>日付</th>
+<th>曜</th>
+<th class="event-mobile-hide">イベント</th>
+<th class="num">新規MRR</th>
+<th class="num">累積MRR</th>
+<th class="num">日次売上</th>
+<th class="num">累積売上</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="section-label">Scenarios</div>
+<h2 class="section-title">感応度分析</h2>
+<div class="scenarios">
+<div class="scenario">
+<div class="scenario-name">Conservative / 悲観</div>
+<div class="scenario-amount">¥1,050,000</div>
+<div class="scenario-desc">新規獲得が想定比 ▲40%（5件成約）。Enterprise契約が6月にずれ込むケース。</div>
+</div>
+<div class="scenario">
+<div class="scenario-name">Base / 標準</div>
+<div class="scenario-amount">¥1,248,387</div>
+<div class="scenario-desc">本ページで提示するベースシナリオ。8件成約、計画通りの進捗。</div>
+</div>
+<div class="scenario">
+<div class="scenario-name">Upside / 楽観</div>
+<div class="scenario-amount">¥1,520,000</div>
+<div class="scenario-desc">GW前後のキャンペーン奏功で10件成約、Enterprise 2件成約ケース。</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer><p>&copy; 2026 MIRAI Inc. — Internal forecast, subject to revision.</p></footer>
+
+<script>
+const data = [
+{day:1,dow:"金",event:"月初請求日・既存顧客請求",plan:null,newMrr:0,mrr:900000,daily:29032,cum:29032,holiday:false,signing:false},
+{day:2,dow:"土",event:"GW開始",plan:null,newMrr:0,mrr:900000,daily:29032,cum:58065,holiday:true,signing:false},
+{day:3,dow:"日",event:"憲法記念日",plan:null,newMrr:0,mrr:900000,daily:29032,cum:87097,holiday:true,signing:false},
+{day:4,dow:"月",event:"みどりの日",plan:null,newMrr:0,mrr:900000,daily:29032,cum:116129,holiday:true,signing:false},
+{day:5,dow:"火",event:"こどもの日",plan:null,newMrr:0,mrr:900000,daily:29032,cum:145161,holiday:true,signing:false},
+{day:6,dow:"水",event:"振替休日",plan:null,newMrr:0,mrr:900000,daily:29032,cum:174194,holiday:true,signing:false},
+{day:7,dow:"木",event:"GW明け商談再開・新規Starter契約",plan:"starter",newMrr:50000,mrr:950000,daily:30645,cum:204839,holiday:false,signing:true},
+{day:8,dow:"金",event:"新規Starter契約",plan:"starter",newMrr:50000,mrr:1000000,daily:32258,cum:237097,holiday:false,signing:true},
+{day:9,dow:"土",event:"",plan:null,newMrr:0,mrr:1000000,daily:32258,cum:269355,holiday:false,signing:false},
+{day:10,dow:"日",event:"",plan:null,newMrr:0,mrr:1000000,daily:32258,cum:301613,holiday:false,signing:false},
+{day:11,dow:"月",event:"",plan:null,newMrr:0,mrr:1000000,daily:32258,cum:333871,holiday:false,signing:false},
+{day:12,dow:"火",event:"新規Growth契約",plan:"growth",newMrr:100000,mrr:1100000,daily:35484,cum:369355,holiday:false,signing:true},
+{day:13,dow:"水",event:"",plan:null,newMrr:0,mrr:1100000,daily:35484,cum:404839,holiday:false,signing:false},
+{day:14,dow:"木",event:"新規Starter契約",plan:"starter",newMrr:50000,mrr:1150000,daily:37097,cum:441935,holiday:false,signing:true},
+{day:15,dow:"金",event:"月中締め・中間レポート送付",plan:null,newMrr:0,mrr:1150000,daily:37097,cum:479032,holiday:false,signing:false},
+{day:16,dow:"土",event:"",plan:null,newMrr:0,mrr:1150000,daily:37097,cum:516129,holiday:false,signing:false},
+{day:17,dow:"日",event:"",plan:null,newMrr:0,mrr:1150000,daily:37097,cum:553226,holiday:false,signing:false},
+{day:18,dow:"月",event:"新規Growth契約",plan:"growth",newMrr:100000,mrr:1250000,daily:40323,cum:593548,holiday:false,signing:true},
+{day:19,dow:"火",event:"",plan:null,newMrr:0,mrr:1250000,daily:40323,cum:633871,holiday:false,signing:false},
+{day:20,dow:"水",event:"",plan:null,newMrr:0,mrr:1250000,daily:40323,cum:674194,holiday:false,signing:false},
+{day:21,dow:"木",event:"新規Enterprise契約",plan:"enterprise",newMrr:300000,mrr:1550000,daily:50000,cum:724194,holiday:false,signing:true},
+{day:22,dow:"金",event:"",plan:null,newMrr:0,mrr:1550000,daily:50000,cum:774194,holiday:false,signing:false},
+{day:23,dow:"土",event:"",plan:null,newMrr:0,mrr:1550000,daily:50000,cum:824194,holiday:false,signing:false},
+{day:24,dow:"日",event:"",plan:null,newMrr:0,mrr:1550000,daily:50000,cum:874194,holiday:false,signing:false},
+{day:25,dow:"月",event:"新規Starter契約",plan:"starter",newMrr:50000,mrr:1600000,daily:51613,cum:925806,holiday:false,signing:true},
+{day:26,dow:"火",event:"",plan:null,newMrr:0,mrr:1600000,daily:51613,cum:977419,holiday:false,signing:false},
+{day:27,dow:"水",event:"",plan:null,newMrr:0,mrr:1600000,daily:51613,cum:1029032,holiday:false,signing:false},
+{day:28,dow:"木",event:"新規Growth契約",plan:"growth",newMrr:100000,mrr:1700000,daily:54839,cum:1083871,holiday:false,signing:true},
+{day:29,dow:"金",event:"月末請求書発行",plan:null,newMrr:0,mrr:1700000,daily:54839,cum:1138710,holiday:false,signing:false},
+{day:30,dow:"土",event:"",plan:null,newMrr:0,mrr:1700000,daily:54839,cum:1193548,holiday:false,signing:false},
+{day:31,dow:"日",event:"",plan:null,newMrr:0,mrr:1700000,daily:54839,cum:1248387,holiday:false,signing:false}
+];
+
+const maxDaily = Math.max(...data.map(d=>d.daily));
+const bars = document.getElementById('bars');
+const barLabels = document.getElementById('barLabels');
+const tbody = document.getElementById('tableBody');
+
+const fmt = n => "¥" + n.toLocaleString();
+
+data.forEach(d => {
+  const bar = document.createElement('div');
+  bar.className = 'bar' + (d.signing ? ' signing' : '') + (d.holiday ? ' holiday' : '');
+  bar.style.height = (d.daily / maxDaily * 100) + '%';
+  bar.title = `5/${d.day}(${d.dow}) ${fmt(d.daily)}`;
+  bars.appendChild(bar);
+
+  const lbl = document.createElement('div');
+  lbl.textContent = d.day;
+  barLabels.appendChild(lbl);
+
+  const tr = document.createElement('tr');
+  if(d.holiday) tr.className = 'holiday';
+  if(d.signing) tr.className = 'signing';
+  let eventHtml = d.event;
+  if(d.plan){
+    const badge = `<span class="badge ${d.plan}">${d.plan.charAt(0).toUpperCase()+d.plan.slice(1)}</span>`;
+    eventHtml = badge + eventHtml;
+  } else if(d.holiday){
+    eventHtml = `<span class="badge holiday">祝日</span>` + eventHtml;
+  }
+  tr.innerHTML = `
+    <td>5/${d.day}</td>
+    <td>${d.dow}</td>
+    <td class="event event-mobile-hide">${eventHtml || '—'}</td>
+    <td class="num">${d.newMrr ? '+' + fmt(d.newMrr) : '—'}</td>
+    <td class="num">${fmt(d.mrr)}</td>
+    <td class="num">${fmt(d.daily)}</td>
+    <td class="num">${fmt(d.cum)}</td>
+  `;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>
